@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JH Auto Gallery</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* ========== Reset & base ========== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background:#fff;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* ========== Top Navbar ========== */
+    .topnav{
+      display:flex;
+      justify-content:center;
+      padding:14px 16px;
+      position:relative;
+      z-index:30;
+    }
+    .topnav .menu{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      background:#fff;
+      padding:6px 18px;
+      border-radius:6px;
+      box-shadow:0 6px 16px rgba(0,0,0,.08);
+    }
+    .topnav a{font-weight:600;font-size:13px;color:#333}
+    .brand{
+      background:#f79d20;
+      color:#fff;
+      padding:8px 14px;
+      border-radius:6px;
+      font-weight:700;
+      box-shadow:0 6px 12px rgba(247,157,32,.18);
+    }
+
+    /* ========== Hero / Banner ========== */
+    .hero{
+      position:relative;
+      min-height:420px;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+    .hero .overlay{
+      position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.65) 100%);
+      z-index:1;
+    }
+    .hero .slide{
+      position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .7s ease;
+      z-index:0;opacity:0;
+    }
+    .hero .slide.active{opacity:1}
+    .hero .container{
+      position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:60px 20px;display:flex;gap:40px;align-items:center;
+    }
+    .hero .left{flex:1;color:#fff;max-width:540px}
+    .hero h1{font-size:44px;line-height:1.05;margin-bottom:14px;font-weight:800;letter-spacing:.6px}
+    .hero p{opacity:.95;margin-bottom:18px;color:rgba(255,255,255,.92)}
+    .search-row{display:flex;gap:8px;align-items:center}
+    .search-row input{
+      flex:1;padding:12px 14px;border-radius:4px;border:0;outline:none;
+      background:rgba(255,255,255,.95);color:#333;font-weight:500;
+      box-shadow:0 6px 24px rgba(0,0,0,.16);
+    }
+    .search-row button{
+      background:#f79d20;border:0;padding:12px 14px;border-radius:4px;color:#fff;font-weight:700;cursor:pointer;
+      box-shadow:0 6px 18px rgba(247,157,32,.18);
+    }
+    .hero .carousel-arrow{
+      position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;
+      background:#f79d20;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 18px rgba(0,0,0,.12);
+      cursor:pointer;
+    }
+    .hero .carousel-next{left:auto;right:18px}
+
+    /* ========== About section ========== */
+    .about{
+      padding:64px 20px;
+      display:flex;gap:40px;align-items:center;max-width:1100px;margin:0 auto;
+    }
+    .about .img-wrap{flex:0 0 280px;position:relative}
+    .about .img-wrap .circle{
+      width:180px;height:180px;border-radius:50%;overflow:hidden;border:10px solid #f79d20;box-shadow:0 10px 30px rgba(247,157,32,.12);
+      position:absolute;left:-40px;top:10px;background:#fff
+    }
+    .about .img-wrap .circle.small{width:120px;height:120px;left:30px;top:140px;z-index:-1}
+    .about .img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .about .content{flex:1}
+    .about h3{font-size:22px;margin-bottom:12px;font-weight:800}
+    .about p{color:#666;margin-bottom:16px}
+
+    /* ========== Models list (cards stacked) ========== */
+    .models {
+      max-width:1100px;margin:32px auto;padding:0 20px;
+    }
+    .model-card{
+      display:flex;gap:18px;align-items:center;padding:22px;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.06);
+      margin-bottom:26px;
+    }
+    .model-card img{width:42%;height:160px;object-fit:cover;border-radius:4px}
+    .model-card .meta{flex:1}
+    .model-card h4{font-weight:700;margin-bottom:8px}
+    .price{color:#f79d20;font-weight:700;margin-bottom:10px}
+    .btn-small{background:#f79d20;color:#fff;padding:9px 12px;border-radius:6px;font-weight:700;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(247,157,32,.12)}
+
+    /* ========== Featured vehicles grid ========== */
+    .featured{
+      padding:48px 20px 80px;
+      max-width:1100px;margin:0 auto;
+      text-align:center;
+    }
+    .featured h2{font-size:28px;font-weight:800;margin-bottom:8px}
+    .featured .accent{width:88px;height:8px;background:#f79d20;margin:12px auto;border-radius:4px}
+    .grid{display:flex;gap:20px;justify-content:space-between;margin-top:28px}
+    .card{
+      background:#fff;width:32%;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.06);
+      overflow:hidden;display:flex;flex-direction:column;align-items:stretch;
+    }
+    .card .thumb{height:190px;background:#ddd;position:relative}
+    .card .price-tag{position:absolute;left:16px;bottom:14px;background:#f79d20;padding:10px 18px;border-radius:4px;color:#fff;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+    .card .body{padding:18px;text-align:left;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card h3{font-size:18px;margin-bottom:10px}
+    .card p{color:#666;font-size:14px;line-height:1.6;margin-bottom:16px}
+    .card .read{align-self:flex-start;background:#f79d20;color:#fff;padding:10px 14px;border-radius:6px;font-weight:700}
+
+    /* ========== Contact dark section ========== */
+    .contact-dark{
+      background:#141414;color:#fff;padding:60px 20px 40px;margin-top:36px;
+    }
+    .contact-dark .wrap{max-width:900px;margin:0 auto;text-align:center}
+    .contact-dark h2{font-size:26px;margin-bottom:22px;font-weight:800}
+    .contact-dark form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+    .contact-dark input, .contact-dark textarea{
+      background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.18);padding:10px;color:#fff;outline:none
+    }
+    .contact-actions{display:flex;gap:12px;justify-content:center;margin-top:14px}
+    .contact-actions .btn{padding:10px 18px;border-radius:6px;border:2px solid #f79d20;background:transparent;color:#f79d20;font-weight:700;cursor:pointer}
+    .footer{
+      padding:18px 20px;background:#0e0e0e;color:#d6d6d6;text-align:center;font-size:13px;margin-top:6px
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width:900px){
+      .grid{flex-direction:column}
+      .card{width:100%}
+      .about{flex-direction:column;align-items:flex-start}
+      .about .img-wrap{order:2;margin-top:18px}
+      .model-card{flex-direction:column}
+      .model-card img{width:100%;height:220px}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="topnav">
+    <div class="menu">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Models</a>
+      <a class="brand" href="#">JH Auto Gallery</a>
+      <a href="#">Price</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- HERO / SLIDER -->
+  <section class="hero" aria-label="Hero">
+    <div class="overlay"></div>
+
+    <!-- slides: background images (Unsplash used as placeholders) -->
+   <div class="slide active" style="background-image:url('banner-img.png')"></div>
+   <div class="slide" style="background-image:url('img-1.png')"></div>
+   <div class="slide" style="background-image:url('img-3.png')"></div>
+
+
+    <div class="carousel-arrow" id="prevBtn"><i class="fa fa-angle-left"></i></div>
+    <div class="carousel-arrow carousel-next" id="nextBtn"><i class="fa fa-angle-right"></i></div>
+
+    <div class="container">
+      <div class="left">
+        <h1>New Model Cars</h1>
+        <p>Welcome to our car showroom, where a selection of quality vehicles meets sincere and dedicated service. From the selection process to choosing the right car, we are here to provide a comfortable and trustworthy experience for every visitor.</p>
+
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Search here">
+          <button id="searchBtn"><i class="fa fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- right side image - decorative (we keep hero as bg so not necessary) -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="img-wrap">
+      <img src="about-img.png" alt="car">
+    </div>
+
+    <div class="content">
+      <h3>ABOUT JH AUTO GALLERY</h3>
+      <p>At JH Auto Gallery, we believe that buying a car is not just about the vehicle itself, but also about comfort and trust. That’s why we offer a selection of high-quality cars along with honest and helpful service.</p>
+      <button class="btn-small">Read More →</button>
+    </div>
+  </section>
+
+  <!-- MODELS (stacked cards) -->
+  <section class="models" id="models">
+    <div class="model-card">
+      <img src="img-1.png" alt="model1">
+      <div class="meta">
+        <h4><span style="opacity:.4;font-weight:700;margin-right:8px">01</span> New car from JH Auto Gallery</h4>
+        <p>Here, you can find various car models that suit your everyday needs, from simple to super stylish—all ready to accompany you on every journey.</p>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+          <div class="price">Price $30000.00</div>
+          <button class="btn-small">Read More</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <img src="img-7.png" alt="model2">
+      <div class="meta">
+        <h4><span style="opacity:.4;font-weight:700;margin-right:8px">02</span> New car from JH Auto Gallery</h4>
+        <p>Every car has its own character and advantages, so you can choose the one that best matches the lifestyle and comfort you’re looking for.</p>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+          <div class="price">Price $30000.00</div>
+          <button class="btn-small">Read More</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <img src="img-3.png" alt="model3">
+      <div class="meta">
+        <h4><span style="opacity:.4;font-weight:700;margin-right:8px">03</span> New car from JH Auto Gallery</h4>
+        <p>We always bring in the latest models so you have more options, making it easier to find your dream car without any hassle.</p>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+          <div class="price">Price $30000.00</div>
+          <button class="btn-small">Read More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED VEHICLES GRID -->
+  <section class="featured">
+    <h2>FEATURED VEHICLES</h2>
+    <div class="accent"></div>
+
+    <div class="grid">
+
+  <div class="card">
+    <div class="thumb" style="background-image:url('img-4.png')"></div>
+    <div class="price-tag">Price $ 40000.0</div>
+    <div class="body">
+      <h3>Classic Elegance</h3>
+      <p>A classic car with an iconic design that still looks stunning. Perfect for those who love a unique style full of character.</p>
+      <a class="read" href="#">Read More →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb" style="background-image:url('img-5.png')"></div>
+    <div class="price-tag">Price $ 40000.0</div>
+    <div class="body">
+      <h3>Modern Sport</h3>
+      <p>A sporty look with performance you can rely on every day. Comfortable, powerful, and ideal for those who want to drive with confidence.</p>
+      <a class="read" href="#">Read More →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb" style="background-image:url('img-6.png')"></div>
+    <div class="price-tag">Price $ 40000.0</div>
+    <div class="body">
+      <h3>Luxury Premium</h3>
+      <p>An elegant design with a strong luxurious impression. Equipped with modern features for a more comfortable and prestigious driving experience.</p>
+      <a class="read" href="#">Read More →</a>
+    </div>
+  </div>
+</div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section class="contact-dark">
+    <div class="wrap">
+      <h2>GET IN TOUCH</h2>
+
+      <form id="contactForm">
+        <input type="text" placeholder="Name" id="nm">
+        <input type="text" placeholder="Phone Number" id="hp">
+        <input type="email" placeholder="Email" id="em">
+        <textarea rows="4" placeholder="Message" id="msg"></textarea>
+
+        <div class="contact-actions">
+          <button type="button" class="btn" id="showMapBtn">MAP</button>
+          <button type="submit" class="btn" id="sendBtn">SEND NOW</button>
+        </div>
+      </form>
+
+      <div style="margin-top:18px;color:#cfcfcf">
+        <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px">
+          <span><i class="fa fa-phone"></i> (+71) 8522369417</span>
+          <span style="opacity:.8">|</span>
+          <span><i class="fa fa-envelope"></i> JHAutoGallery@gmail.com</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <a style="display:inline-block;margin-right:8px;color:#fff" href="#"><i class="fab fa-facebook fa-lg"></i></a>
+        <a style="display:inline-block;margin-right:8px;color:#fff" href="#"><i class="fab fa-twitter fa-lg"></i></a>
+        <a style="display:inline-block;margin-right:8px;color:#fff" href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a style="display:inline-block;margin-right:8px;color:#fff" href="#"><i class="fab fa-instagram fa-lg"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">2025 All Rights Reserved. Design by Rahayu</div>
+
+  <!-- =========== JS ========== -->
+   <script>
+   // Simple hero slider logic (auto + manual)
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.hero .slide'));
+      let idx = 0;
+      const show = i => {
+        slides.forEach((s,si)=> s.classList.toggle('active', si===i));
+      };
+      document.getElementById('prevBtn').addEventListener('click', ()=> { idx = (idx-1+slides.length)%slides.length; show(idx); reset();});
+      document.getElementById('nextBtn').addEventListener('click', ()=> { idx = (idx+1)%slides.length; show(idx); reset();});
+
+      let auto = setInterval(()=> { idx = (idx+1)%slides.length; show(idx); }, 4500);
+      function reset(){ clearInterval(auto); auto = setInterval(()=> { idx = (idx+1)%slides.length; show(idx); }, 4500); }
+
+      // search interaction
+      document.getElementById('searchBtn').addEventListener('click', ()=> {
+        const q = document.getElementById('searchInput').value.trim();
+        if(!q) return alert('Please type a search term');
+        alert('Search (demo): ' + q);
+      });
+
+      // contact form submit (demo)
+      document.getElementById('contactForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        alert('Thank you! Message sent (demo).');
+        this.reset();
+      });
+
+      // show map -> opens google maps in new tab (demo)
+      document.getElementById('showMapBtn').addEventListener('click', ()=> {
+        window.open('https://www.google.com/maps','_blank');
+      });
+
+    })();
+    </script>
+</body>
+</html>
